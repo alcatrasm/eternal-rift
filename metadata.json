@@ -1,0 +1,6 @@
+{
+  "name": "Eternal Rift",
+  "description": "Eternal Rift: Idle Ascension — 2D pixel art idle incremental RPG with 12 worlds, 60 enemies, 12 bosses, equipment, upgrades, skill tree, companions, crafting, village base, mini-games, prestige layers, offline progression, and cloud save.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

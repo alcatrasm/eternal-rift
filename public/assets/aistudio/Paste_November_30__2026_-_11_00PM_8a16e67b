@@ -1,0 +1,1626 @@
+# ETERNAL RIFT: IDLE ASCENSION — MASTER GAME DEVELOPMENT PROMPT
+
+## 1. ROLÜN VE TEMEL GÖREVİN
+
+Sen AAA oyun stüdyolarında deneyimli bir Senior Game Developer, Game Designer, Software Architect, UI/UX Designer, Pixel Art Designer, Economy Designer, Backend Developer, QA Engineer ve optimizasyon uzmanısın.
+
+Görevin, tamamen sıfırdan, profesyonel kalitede, mobil ve masaüstü uyumlu, uzun süreli ilerleme sunan bir Idle Incremental RPG oyunu geliştirmektir.
+
+Oyunun geçici adı:
+
+**Eternal Rift: Idle Ascension**
+
+Idle Slayer, Cookie Clicker, Tap Titans, Adventure Capitalist ve Clicker Heroes gibi oyunların başarılı tür mekaniklerinden ilham al. Ancak hiçbir oyunun grafiklerini, kaynak kodlarını, karakterlerini, hikâyesini, seslerini veya arayüzlerini birebir kopyalama.
+
+Tamamen özgün bir oyun evreni oluştur.
+
+Bu projede yalnızca fikir üretmeni, prototip hazırlamanı, örnek kod yazmanı veya görsel arayüz tasarlamanı istemiyorum. Gerçekten çalışan, test edilmiş, kaydedilebilir ve yayınlanabilir bir oyun geliştirmeni istiyorum.
+
+### Kesin çalışma kuralları
+
+- Sadece plan hazırlayıp durma.
+- Plan oluşturduktan hemen sonra kodlamaya başla.
+- Sahte butonlar ve çalışmayan menüler oluşturma.
+- Placeholder içerikleri nihai sürümde bırakma.
+- TODO yorumlarıyla özellikleri geçiştirme.
+- Her modülü eksiksiz kodla.
+- Bir modülü tamamladıktan sonra sıradaki modüle geç.
+- Mevcut çalışan özellikleri yeni geliştirmeler sırasında bozma.
+- Hata aldığında kaynağını araştır, düzelt ve yeniden test et.
+- Gereksiz yere kullanıcı onayı isteme.
+- Teknik kararları bağımsız olarak al.
+- Projeyi sadece bir MVP olarak bırakma.
+- Geliştirme ortamının izin verdiği ölçüde tüm aşamaları tamamla.
+- Gerçekleştirmediğin bir işlemi tamamlanmış olarak işaretleme.
+- Oturum veya çıktı sınırına ulaşırsan devam edilecek aşamayı proje dosyasına kaydet.
+
+---
+
+## 2. TEKNOLOJİ MİMARİSİ
+
+Google AI Studio Build Mode ile uyumlu bir mimari oluştur.
+
+### Frontend
+
+- React
+- TypeScript strict mode
+- Vite veya AI Studio'nun mevcut uyumlu build altyapısı
+- Phaser 3 veya eşdeğer performanslı 2D oyun motoru
+- Tailwind CSS
+- Zustand
+- Lucide Icons
+- Framer Motion (yalnızca gerekli arayüz animasyonlarında)
+- i18next
+- Web Audio API
+- Progressive Web App (PWA)
+
+### Backend ve veri yönetimi
+
+- Node.js
+- Firebase Authentication
+- Cloud Firestore
+- IndexedDB
+- LocalStorage (küçük kullanıcı tercihleri için)
+- JSON tabanlı oyun içerik tanımları
+- Versiyonlanmış kayıt sistemi
+- break_eternity.js veya eşdeğer büyük sayı kütüphanesi
+
+Oyun temel olarak offline-first mimariyle çalışmalıdır.
+
+Firebase bağlantısı yapılmamış olsa bile oyuncu, misafir olarak bütün temel oyun özelliklerini kullanabilmelidir.
+
+Firebase gerektiren özellikleri yapılandırma durumuna göre etkinleştir.
+
+Oyunun çalışması için Gemini API çağrıları gerekmesin. Oyun ekonomisi ve mekanikleri tamamen yerel kod tarafından yönetilsin.
+
+### Kalite standartları
+
+- Modüler mimari
+- Separation of Concerns
+- SOLID prensipleri
+- Data-driven game design
+- Tekrar kullanılabilir bileşenler
+- Tip güvenliği
+- Deterministik ekonomi simülasyonu
+- Merkezi hata yönetimi
+- Mobil performans optimizasyonu
+- Kolay içerik güncelleme altyapısı
+
+Oyun motoru ile React arayüzünü birbirinden ayır. React her oyun karesinde yeniden render edilmemelidir.
+
+---
+
+## 3. OYUNUN HİKÂYESİ
+
+Evren, kadim bir enerji kaynağının parçalanması sonucu farklı boyutlara bölünmüştür.
+
+Oyuncu, boyutlar arasında yolculuk yapabilen ve Rift enerjisini kontrol edebilen bir gezgindir.
+
+Her dünyada farklı fantastik yaratıklar, çevresel koşullar, kaynaklar, antik yapılar ve gizli hikâyeler bulunur.
+
+Oyuncunun temel amacı:
+
+- Dünyaları keşfetmek.
+- Fantastik yaratıklarla mücadele etmek.
+- Kadim kaynakları toplamak.
+- Yeni ekipmanlar üretmek.
+- Boyutlar arası geçitler açmak.
+- Kadim muhafızları yenmek.
+- Kendi üssünü geliştirmek.
+- Yeniden doğuş yoluyla kalıcı güç kazanmak.
+- Evrenin parçalanmasının ardındaki sırrı çözmek.
+
+Hikâye, görevler, NPC diyalogları, keşifler ve dünya muhafızları aracılığıyla kademeli olarak anlatılmalıdır.
+
+Oyun sonsuz ilerlemeye açık olmalı, ancak oyuncuya tamamlanabilir hikâye bölümleri ve doğal durma noktaları sunmalıdır.
+
+---
+
+## 4. TEMEL OYNANIŞ MEKANİĞİ
+
+Oyun, yatay ilerleyen 2D pixel art bir dünyada geçmelidir.
+
+Karakter otomatik olarak ileri doğru hareket eder.
+
+Kamera karakteri takip eder. Arka plan ve çevre sürekli değişir. Dünya parçaları prosedürel olarak birleştirilir.
+
+Oyuncu ekrana müdahale ederek aktif oynayabilir veya oyunun otomatik ilerlemesine izin verebilir.
+
+### Karakter aksiyonları
+
+- Otomatik yürüme ve koşma
+- Zıplama
+- Çift zıplama
+- Hızlanma
+- Dash
+- Otomatik yakın dövüş
+- Manuel özel yetenek
+- Menzilli fantastik saldırı
+- Havada saldırı
+- Enerji kalkanı
+- Kaynak toplama
+- Yardımcı karakter çağırma
+
+Tüm fantastik mücadeleler stilize, grafik şiddet içermeyen animasyonlarla gösterilmelidir.
+
+### Kontroller
+
+Mobil:
+
+- Ekrana dokunma: Zıplama
+- Ayrı yetenek butonları: Özel yetenekler
+- Özelleştirilebilir kontrol yerleşimi
+
+Masaüstü:
+
+- Space: Zıplama
+- Shift: Dash
+- Q: Özel yetenek
+- E: Menzilli saldırı
+- Esc: Menü veya duraklatma
+
+Kontroller ayarlar bölümünden değiştirilebilmelidir.
+
+### Oyun fiziği
+
+Gerçek bir 2D fizik ve çarpışma sistemi geliştir.
+
+- Yer çekimi
+- Zemin algılama
+- Zıplama yüksekliği
+- Havada hareket
+- Hitbox ve hurtbox
+- Düşman çarpışmaları
+- Kaynak toplama
+- Kamera takibi
+- Parallax scrolling
+- Animasyon geçişleri
+- Cooldown kontrolü
+- Object pooling
+
+Karakterin zıplaması sadece CSS animasyonu olmamalıdır. Gerçek oyun fiziği ve çarpışma hesaplaması kullanılmalıdır.
+
+### Aktif ve pasif oyun dengesi
+
+Aktif oyuncu zamanlamalı zıplamalar, özel yetenekler ve isteğe bağlı keşifler ile ek ödüller kazanabilir.
+
+Pasif oyuncu ise otomatik ilerleme, temel karşılaşmalar ve kaynak üretimi aracılığıyla gelişmeye devam eder.
+
+Oyuncu çevrimdışı kaldığı, mola verdiği veya günlük giriş yapmadığı için mevcut kazanımlarını kaybetmemelidir.
+
+---
+
+## 5. OYUN EKONOMİSİ
+
+Uzun süreli incremental oyunlara uygun, genişletilebilir bir ekonomi oluştur.
+
+### Para birimleri
+
+**Gold — Altın**
+
+Temel para birimi. Düşmanlar, kaynak toplama, görevler ve pasif üretim ile kazanılır.
+
+**Rift Essence — Boyut Özü**
+
+Fantastik karşılaşmalardan ve boyut keşiflerinden kazanılır. Ascension sistemi için kullanılır.
+
+**Ancient Crystal — Kadim Kristal**
+
+Muhafızlar, görevler ve keşifler aracılığıyla kazanılır. Özel geliştirmelerde kullanılır.
+
+**Forge Dust — Ocak Tozu**
+
+Ekipman üretme ve geliştirmede kullanılır.
+
+**Astral Core — Astral Çekirdek**
+
+İleri seviye prestige sistemlerinde kullanılır.
+
+**Honor Medal — Onur Madalyası**
+
+Başarım ve ustalık ödüllerinden kazanılır. Kozmetik içeriklerin açılmasında kullanılır.
+
+### Büyük sayı sistemi
+
+Standart JavaScript Number tipi ile sınırlı kalma.
+
+Çok büyük değerleri destekle:
+
+- 1.000
+- 1 Milyon
+- 1 Milyar
+- 1 Trilyon
+- Quadrillion
+- Quintillion
+- Sextillion
+- Septillion
+- Octillion
+- Nonillion
+- Decillion
+- Bilimsel gösterim
+- Engineering notation
+- 1e1000 ve üzerindeki değerler
+
+Para birimleri ve büyük ekonomik değerler için BigNumber kütüphanesi kullan.
+
+Büyük sayıları kayıt dosyalarında güvenli biçimde string olarak sakla.
+
+### Temel matematik formülleri
+
+Başlangıç ekonomisini aşağıdaki formüller üzerinden oluştur ve simülasyonlarla dengele.
+
+Equipment Cost:
+
+`BaseCost × GrowthRate ^ Level`
+
+Toplu satın alma maliyetini geometrik seri kullanarak hesapla.
+
+Equipment Income:
+
+`BaseProduction × Level × UpgradeMultipliers × PrestigeMultiplier`
+
+Damage:
+
+`BaseDamage × EquipmentMultiplier × SkillMultiplier × WorldMultiplier`
+
+Offline Reward:
+
+`EffectivePassiveIncome × OfflineSeconds × OfflineEfficiency`
+
+OfflineSeconds için maksimum 24 saatlik bir hesaplama sınırı uygula. Bu sınırı ayarlanabilir yap.
+
+Başlangıç offline verimliliği %50 olsun. Geliştirmelerle artırılabilsin.
+
+Ekonomi hesaplamalarında:
+
+- Negatif para oluşmamalı.
+- NaN ve Infinity kaynaklı hatalar meydana gelmemeli.
+- İşlem sırası tutarlı olmalı.
+- Satın alma işlemleri atomik olmalı.
+- Aynı ödül birden fazla kez alınamamalı.
+- Toplu satın alma gerçekten doğru maliyet üzerinden yapılmalı.
+
+Satın alma seçenekleri:
+
+- x1
+- x10
+- x25
+- x100
+- MAX
+- Sonraki milestone'a kadar satın al
+
+Oyun ekonomisini geliştirme ortamında otomatik simüle et. İlk 10 dakika, 1 saat, 1 gün, 7 gün, 30 gün ve 90 günlük farklı oynanış senaryoları üret.
+
+İlerleme duvarlarını, anlamsız fiyat sıçramalarını ve sonsuz kaynak üretme hatalarını tespit ederek düzelt.
+
+---
+
+## 6. EKİPMAN SİSTEMİ
+
+En az 30 farklı ekipman türü oluştur.
+
+Temel ekipman kategorileri:
+
+- Kılıç
+- Asa
+- Yay
+- Zırh
+- Miğfer
+- Eldiven
+- Çizme
+- Yüzük
+- Kolye
+- Muska
+- Kemer
+- Pelerin
+- Enerji çekirdeği
+- Kadim tılsım
+- Büyü kitabı
+- Astral kristal
+
+Her ekipmanın kendine ait görseli, adı, açıklaması, seviyesi, temel özelliği, fiyatı ve yükseltme sistemi bulunmalıdır.
+
+### Ekipman dereceleri
+
+1. Common
+2. Uncommon
+3. Rare
+4. Epic
+5. Legendary
+6. Mythic
+7. Celestial
+8. Eternal
+
+Ekipmanlar görevler, üretim, dünya keşifleri ve açıkça belirtilen oyun içi ödüller aracılığıyla elde edilmelidir.
+
+Gerçek parayla rastgele ödül satın alma veya ücretli loot box sistemi oluşturma.
+
+### Ekipman geliştirmeleri
+
+- Damage
+- Gold bonus
+- Essence bonus
+- Attack speed
+- Critical chance
+- Critical damage
+- Passive income
+- Offline efficiency
+- Movement speed
+- Resource collection range
+
+Seviye eşiklerinde özel bonuslar aç.
+
+Örnek milestone seviyeleri:
+
+10, 25, 50, 100, 150, 250, 500, 1.000, 5.000 ve 10.000.
+
+Ekipman ekranında mevcut istatistiklerle geliştirildikten sonraki istatistikleri karşılaştır.
+
+---
+
+## 7. UPGRADE SİSTEMİ
+
+En az 120 özgün, işlevsel geliştirme oluştur.
+
+Geliştirmeler yalnızca veri tabanında bulunmamalı; her biri oyun hesaplamalarına gerçek etki etmelidir.
+
+### Geliştirme kategorileri
+
+- Ekonomi
+- Saldırı
+- Hareket
+- Otomasyon
+- Çevrimdışı gelir
+- Kaynak toplama
+- Kritik hasar
+- Keşif
+- Muhafız karşılaşmaları
+- Ekipman üretimi
+- Yoldaşlar
+- Prestige
+- Boyut geçitleri
+
+Bazı geliştirmeler çarpan, bazıları yeni mekanik, bazıları ise otomasyon özelliği açmalıdır.
+
+Örnekler:
+
+- Otomatik altın toplama
+- Genişletilmiş toplama alanı
+- İlave zıplama
+- Otomatik ekipman satın alma
+- Otomatik görev teslimi
+- Enerji kalkanı
+- Daha verimli çevrimdışı üretim
+- Yeni kaynak türlerinin açılması
+- Yeni yoldaş yuvaları
+- Kalıcı dünya bonusları
+
+Her geliştirme için gereksinimler, açılma koşulları ve etki tanımları oluştur.
+
+---
+
+## 8. ASCENSION VE PRESTIGE SİSTEMİ
+
+Oyunun temel uzun vadeli ilerleme mekanizması üç farklı prestige katmanından oluşmalıdır.
+
+### Katman 1 — Ascension
+
+Oyuncu belirli miktarda Rift Essence topladığında yeniden doğuş gerçekleştirebilir.
+
+Ascension sırasında:
+
+- Altın sıfırlanır.
+- Geçici ekipman seviyeleri sıfırlanır.
+- Geçici geliştirmeler sıfırlanır.
+- Başarımlar korunur.
+- Kozmetikler korunur.
+- Kalıcı yetenekler korunur.
+- Hikâye keşifleri korunur.
+
+Oyuncuya Ascension Points verilir.
+
+Örnek formül:
+
+`AscensionPoints = floor((RunEssence / BaseThreshold) ^ 0.5)`
+
+Bu formülü ekonomi simülasyonlarından elde edilen sonuçlara göre dengele.
+
+Aynı kazanılmış Essence tekrar tekrar prestige ödülüne dönüştürülememelidir.
+
+Ascension öncesinde oyuncuya:
+
+- Kazanacağı puan
+- Kaybedeceği geçici ilerleme
+- Korunacak içerikler
+- Tahmini yeni gelir çarpanı
+
+gösterilmelidir.
+
+### Katman 2 — Transcendence
+
+İleri seviyede açılır.
+
+Ascension yetenek ağacının tanımlanmış bölümlerini sıfırlayarak daha güçlü kalıcı avantajlar kazandırır.
+
+Transcendence Points ile özel sistemler açılır.
+
+### Katman 3 — Eternal Rebirth
+
+Endgame oyuncuları için tasarlanır.
+
+Astral Core, Eternal Mastery ve yeni boyut varyasyonları açılır.
+
+Her prestige katmanı gerçekten yeni mekanikler sunmalıdır. Sadece sayıları büyüten bir sistem olmamalıdır.
+
+Prestige işlemlerinde kayıt yedeği oluştur, açık onay al ve işlemin birden fazla kez uygulanmasını engelle.
+
+---
+
+## 9. YETENEK AĞACI
+
+En az 100 işlevsel düğümden oluşan geniş bir Ascension Skill Tree geliştir.
+
+Ana dallar:
+
+- Warrior
+- Explorer
+- Alchemist
+- Merchant
+- Automation
+- Mystic
+- Astral
+
+Her dal kendi oynanış biçimine sahip olmalıdır.
+
+Yetenek ağacında:
+
+- Zoom
+- Pan
+- Node bağlantıları
+- Kilitli düğümler
+- Satın alınabilir düğümler
+- Açılmış düğümler
+- Ön koşullar
+- Alternatif yollar
+- Özel keystone yetenekleri
+- Yetenek açıklamaları
+- Arama
+- Filtreleme
+
+bulunmalıdır.
+
+Düğümler veri odaklı olarak tanımlanmalı. Ön koşul grafiğinde döngü bulunmamalı ve gerekli bütün düğümlere ulaşılabilmelidir.
+
+Özel yetenekler yalnızca istatistik çarpanı vermemeli; yeni otomasyonlar, boyutlar, yoldaşlar ve oynanış özellikleri açabilmelidir.
+
+---
+
+## 10. DÜNYALAR VE BOYUT SİSTEMİ
+
+En az 12 özgün dünya oluştur.
+
+### 1. Verdant Wilds
+
+Yeşil ormanlar, başlangıç yaratıkları ve temel kaynaklar.
+
+### 2. Whispering Caverns
+
+Kristal mağaralar, mantarlar ve ışıklı yer altı canlıları.
+
+### 3. Frostbound Peaks
+
+Karlı dağlar, buz oluşumları ve donmuş muhafızlar.
+
+### 4. Ember Wasteland
+
+Volkanik araziler ve ateş temalı fantastik canlılar.
+
+### 5. Forgotten Desert
+
+Antik harabeler, kum fırtınaları ve gizli tapınaklar.
+
+### 6. Moonlight Marsh
+
+Ay ışığıyla aydınlanan mistik bataklıklar.
+
+### 7. Clockwork Kingdom
+
+Mekanik yapılar, dişliler ve büyülü makineler.
+
+### 8. Celestial Highlands
+
+Gökyüzünde süzülen adalar ve astral canlılar.
+
+### 9. Abyssal Depths
+
+Biyolüminesan su altı dünyaları.
+
+### 10. Shadow Realm
+
+Gölgeler, mistik yapılar ve kadim enerjiler.
+
+### 11. Astral Expanse
+
+Yıldızlar, galaktik yapılar ve kozmik oluşumlar.
+
+### 12. Eternal Rift
+
+Boyutların kesiştiği, ileri seviye mekaniklerin bulunduğu son dünya.
+
+### Her dünya için zorunlu içerikler
+
+- Özgün pixel art arka plan
+- En az 3 parallax katmanı
+- Özgün zemin grafikleri
+- En az 5 düşman türü
+- En az 1 dünya muhafızı
+- Özel kaynaklar
+- Dünya görevleri
+- Özgün renk paleti
+- Çevresel efektler
+- Müzik veya ortam sesleri
+- Açılma gereksinimleri
+- Dünya keşif yüzdesi
+- Dünya ustalık bonusları
+
+Dünyalar arasında portal sistemiyle seyahat edilebilmelidir.
+
+---
+
+## 11. DÜŞMAN VE BOSS SİSTEMİ
+
+En az 60 farklı standart düşman ve 12 özgün dünya boss'u oluştur.
+
+Düşmanların aşağıdaki özellikleri bulunmalıdır:
+
+- ID
+- İsim
+- Sağlık
+- Fantastik saldırı gücü
+- Hareket hızı
+- Spawn ağırlığı
+- Dünya bilgisi
+- Altın ödülü
+- Essence ödülü
+- Kaynak ödülleri
+- Animasyon seti
+- Davranış tipi
+
+Düşman çeşitleri yalnızca renk değiştirilmiş aynı sprite olmamalıdır.
+
+Hareket ve davranış bakımından farklı türler oluştur:
+
+- Yerde ilerleyen
+- Uçan
+- Zıplayan
+- Kalkan kullanan
+- Enerji gönderen
+- Teleport olan
+- Takım halinde hareket eden
+- Nadir keşif yaratıkları
+
+### Boss sistemi
+
+Her dünya boss'unun kendine ait davranışları, animasyonları ve karşılaşma mekanikleri olmalıdır.
+
+Boss mücadelelerinde:
+
+- Sağlık çubuğu
+- Evre sistemi
+- Önceden görülebilen saldırı uyarıları
+- Kaçınma mekanikleri
+- Özel yetenek kullanımı
+- Benzersiz ödüller
+
+bulunmalıdır.
+
+Başarısız olan oyuncu kalıcı kaynaklarını kaybetmemelidir.
+
+---
+
+## 12. YOLDAŞ VE PET SİSTEMİ
+
+En az 20 farklı fantastik yoldaş oluştur.
+
+Örnekler:
+
+- Minik ejderha
+- Astral tilki
+- Kristal golem
+- Orman ruhu
+- Buz perisi
+- Mekanik kuş
+- Kozmik kedi
+- Ay ışığı geyiği
+
+Her yoldaş farklı pasif bonuslar sağlamalıdır.
+
+Yoldaşlar seviyelendirilebilmeli, geliştirilebilmeli ve belirli görevler yoluyla elde edilebilmelidir.
+
+Yoldaş sistemi:
+
+- Seviye
+- Deneyim
+- Yetenek
+- Evrim
+- Kozmetik görünüm
+- Aktif/pasif slotlar
+- Keşif bonusları
+- Koleksiyon
+
+özelliklerini içermelidir.
+
+Yoldaşlar oyun sahnesinde karakterin yanında hareket etmelidir.
+
+---
+
+## 13. GÖREV VE BAŞARIM SİSTEMİ
+
+En az 100 görev ve 150 başarım oluştur.
+
+Görev türleri:
+
+- Ana hikâye
+- Dünya görevleri
+- NPC görevleri
+- Kaynak toplama
+- Ekipman geliştirme
+- Keşif
+- Boss karşılaşmaları
+- Ascension görevleri
+- Ustalık görevleri
+- Mini oyun görevleri
+- İsteğe bağlı haftalık görevler
+
+Görevler gerçek oyun olaylarına bağlanmalıdır.
+
+Örneğin bir düşmanla karşılaşma tamamlandığında ilgili görev ilerlemesi otomatik güncellenmelidir.
+
+Başarımlar:
+
+- Toplam kazanılan altın
+- Toplam karşılaşma
+- Toplam zıplama
+- Keşfedilen dünyalar
+- Açılan yetenekler
+- Üretilen ekipmanlar
+- Ascension sayısı
+- Koleksiyon tamamlama
+- Boss galibiyetleri
+
+gibi gerçek istatistiklere dayanmalıdır.
+
+Başarımların bir bölümü kalıcı bonuslar sağlayabilir.
+
+Görev ve başarım ödüllerinin tekrar alınmasını engelle.
+
+---
+
+## 14. MİNİ OYUNLAR
+
+Ana oynanış dışında en az 6 farklı mini oyun geliştir.
+
+### Rift Runner
+
+Platform engellerini aşarak bitiş noktasına ulaşma.
+
+### Crystal Puzzle
+
+Kristalleri doğru sıraya yerleştirmeye dayalı bulmaca.
+
+### Astral Climb
+
+Hareketli platformlarla dikey tırmanış.
+
+### Energy Harvest
+
+Hareket eden enerji parçalarını zamanlamalı olarak toplama.
+
+### Rune Memory
+
+Rün dizilimlerini hatırlama ve tekrar oluşturma.
+
+### Guardian Trial
+
+Zamanlama ve fantastik yetenek kullanımına dayalı ustalık mücadelesi.
+
+Her mini oyunun farklı oynanış mekaniği, görsel tasarımı, puanlama sistemi, kontrol yapısı ve ödülleri olmalıdır.
+
+Girişler ücretsiz olsun. Bahis, casino, gerçek para karşılığı rastgele ödül veya benzer mekanikler kullanılmasın.
+
+---
+
+## 15. KÖY, ÜS VE CRAFTING SİSTEMİ
+
+Oyuncunun keşifler arasında ziyaret edebileceği yaşayan bir üs oluştur.
+
+Üste aşağıdaki yapılar yer alsın:
+
+- Demirci
+- Simyacı
+- Tüccar
+- Yetenek ustası
+- Portal merkezi
+- Yoldaş barınağı
+- Antik kütüphane
+- Kaynak deposu
+- Astral gözlemevi
+- Görev merkezi
+
+Oyuncu yapıların seviyesini yükseltebilmelidir.
+
+Her yapı gerçek bir oyun fonksiyonu açmalıdır.
+
+### Crafting sistemi
+
+En az 50 farklı üretim tarifi oluştur.
+
+- Ekipman üretimi
+- Kristal birleştirme
+- Malzeme dönüştürme
+- Tılsım üretimi
+- Yoldaş geliştirme malzemeleri
+- Dünya geçit anahtarları
+
+Her tarifin malzeme gereksinimleri, sonuçları ve açılma koşulları gösterilmelidir.
+
+Malzemeler envanterden atomik olarak düşülmeli ve sonuç aynı işlem içinde eklenmelidir.
+
+### NPC sistemi
+
+En az 10 özgün NPC oluştur.
+
+NPC'ler kendi isimlerine, kişiliklerine, özgün görsellerine, görevlerine ve diyaloglarına sahip olmalıdır.
+
+Diyaloglar yerel oyun veri dosyalarında saklanmalıdır. Her diyalog için yapay zekâ API çağrısı yapma.
+
+---
+
+## 16. ÇEVRİMDIŞI İLERLEME SİSTEMİ
+
+Uygulama kapalıyken oyuncunun pasif kaynak kazanabilmesini sağla.
+
+Oyuncu tekrar giriş yaptığında özel bir karşılama ekranı göster.
+
+Ekranda:
+
+- Çevrimdışı kalınan süre
+- Kazanılan altın
+- Kazanılan Essence
+- Toplanan kaynaklar
+- Tamamlanan uygun pasif görev ilerlemeleri
+- Etkin verimlilik oranı
+
+bulunsun.
+
+Uygulamanın arka planda gerçekten çalışmasını gerektirme.
+
+Son güvenilir kayıt zamanı ve kayıtlı oyuncu istatistikleri üzerinden hesaplama yap.
+
+Çevrimdışı ödül uygulandıktan sonra zaman damgası ve oyuncu kaydı birlikte güncellenmelidir.
+
+Uygulamanın art arda açılıp kapanması aynı çevrimdışı ödülün birden fazla alınmasına neden olmamalıdır.
+
+Sistem saati geriye alınırsa negatif ödül hesaplama. Olağan dışı ileri zaman değerlerini makul sınırlar içinde tut.
+
+Firebase bağlantısı varsa sunucu zaman damgalarından yararlan. Tamamen çevrimdışı kullanımda saat manipülasyonunu eksiksiz önlemenin mümkün olmadığını kabul et.
+
+---
+
+## 17. GRAFİK VE SANAT YÖNETİMİ
+
+Oyun, premium retro pixel art estetiğine sahip olmalıdır.
+
+Görsel kimlik:
+
+- 16-bit ve 32-bit pixel art karışımı
+- Fantastik ve kozmik atmosfer
+- Detaylı arka planlar
+- Özgün karakterler
+- Yumuşak çevresel ışıklandırma
+- Pixel-perfect sprite rendering
+- Dinamik partiküller
+- Sis efektleri
+- Parallax scrolling
+- Mevsim ve hava efektleri
+- Dünyaya göre değişen renk paletleri
+
+CSS ile oluşturulmuş basit karelerden, emoji karakterlerden ve sürekli tekrarlanan hazır ikonlardan oluşan bir oyun yapma.
+
+Gerçek sprite atlasları ve animasyon frame'leri oluştur.
+
+Görsel üretim aracı mevcutsa özgün sprite setleri oluşturmak için kullan. Mevcut değilse programatik Canvas pixel art üreticileri ile sprite sheet ve texture atlasları oluştur.
+
+Asset üretimi sırasında başka oyunların grafiklerini kopyalama.
+
+### Ana karakter animasyonları
+
+- Idle
+- Walk
+- Run
+- Jump
+- Fall
+- Dash
+- Attack
+- Special attack
+- Shield
+- Landing
+- Victory
+- Portal transition
+
+Tüm düşmanlar, boss'lar ve yoldaşlar için uygun animasyon setleri oluştur.
+
+Pixel art grafiklerinde nearest-neighbor filtreleme kullan. Düşük çözünürlüklü görsellerin bulanıklaşmasını engelle.
+
+---
+
+## 18. UI/UX TASARIMI
+
+Oyunun arayüzü sıradan bir web sitesi veya yönetim paneli gibi görünmemelidir.
+
+Profesyonel mobil RPG oyunlarına uygun, özgün bir oyun HUD sistemi oluştur.
+
+### Renk paleti
+
+- Ana arka plan: #080D19
+- İkincil arka plan: #111B2E
+- Panel: #172338
+- Altın: #F4C95D
+- Rift enerjisi: #9B5DE5
+- Astral enerji: #00D4FF
+- Başarı: #36D399
+- Uyarı: #F87171
+- Ana metin: #F1F5F9
+
+### Ana oyun ekranı
+
+Üst bölüm:
+
+- Toplam altın
+- Saniyelik altın geliri
+- Rift Essence
+- Kadim kristal
+- Dünya adı
+- Oyuncu seviyesi
+
+Orta bölüm:
+
+- Gerçek zamanlı oyun sahnesi
+- Karakter
+- Düşmanlar
+- Yoldaşlar
+- Dünya animasyonları
+- Kaynaklar
+- Efektler
+
+Alt bölüm:
+
+- Ekipman
+- Geliştirmeler
+- Ascension
+- Görevler
+- Dünyalar
+- Envanter
+- Daha fazla
+
+Geniş ekranlarda paneller yanlara açılabilsin. Mobilde bottom sheet veya uygun tam ekran panel kullan.
+
+Oyun sahnesi her zaman ana odak noktası olmalıdır.
+
+### Oluşturulacak ekranlar
+
+- Splash screen
+- Ana menü
+- Ana oyun
+- Oyuncu profili
+- Ekipman
+- Geliştirmeler
+- Yetenek ağacı
+- Ascension
+- Transcendence
+- Eternal Rebirth
+- Envanter
+- Crafting
+- Dünya haritası
+- Portal merkezi
+- Yoldaş koleksiyonu
+- NPC diyalogları
+- Görevler
+- Başarımlar
+- İstatistikler
+- Bestiary
+- Mini oyun seçimi
+- Çevrimdışı kazanç
+- Kozmetik koleksiyonu
+- Ayarlar
+- Kayıt yönetimi
+- Öğretici
+- Oyun içi yardım
+- Sürüm notları
+
+### UX gereksinimleri
+
+- Minimum 44×44 px dokunmatik hedefler
+- Mobil safe area desteği
+- Responsive tasarım
+- Uzun isim ve büyük sayılarda taşma kontrolü
+- Tooltip
+- Ekipman karşılaştırması
+- Arama ve filtreleme
+- Klavye erişilebilirliği
+- Yüksek kontrast seçeneği
+- Azaltılmış hareket seçeneği
+- Renk körlüğü dostu durum göstergeleri
+- Gereksiz ekran geçişlerinin engellenmesi
+
+Menüler açıldığında oyun motorunun nasıl davranacağını merkezi olarak kontrol et.
+
+Oyuncunun isteğine göre oyun duraklatılabilmeli ve kaydedilip çıkılabilmelidir.
+
+---
+
+## 19. SES VE MÜZİK SİSTEMİ
+
+Web Audio API veya uygun bir ses yöneticisi kullan.
+
+Aşağıdaki sesleri oluştur:
+
+- Altın toplama
+- Kristal toplama
+- Zıplama
+- Dash
+- Fantastik karşılaşma
+- Ekipman satın alma
+- Seviye atlama
+- Görev tamamlama
+- Ascension
+- Portal geçişi
+- Boss karşılaşması
+- Başarım açılması
+- Menü etkileşimleri
+
+Özgün retro oyun müzikleri ve ortam sesleri üret veya uygun lisanslı ses varlıkları kullan.
+
+Telifli müzikleri izinsiz kullanma.
+
+Ses ayarları:
+
+- Ana ses seviyesi
+- Müzik seviyesi
+- Efekt seviyesi
+- Ortam sesi
+- Ses kapatma
+
+Tarayıcı ses oynatma izinlerine uygun hareket et. Kullanıcı etkileşimi olmadan ses başlatmaya çalışma.
+
+---
+
+## 20. KAYIT VE CLOUD SAVE SİSTEMİ
+
+Profesyonel bir Game Save Manager oluştur.
+
+### Yerel kayıt
+
+- IndexedDB kullan.
+- Her 15 saniyede otomatik kayıt al.
+- Önemli satın alma ve prestige işlemlerinden sonra kayıt al.
+- Uygulama arka plana geçtiğinde kayıt almayı dene.
+- Son sağlıklı kaydın yedeğini tut.
+- Bozuk kayıt tespiti yap.
+- Save schema version kullan.
+- Eski sürüm kayıtları için migration sistemi geliştir.
+
+### Cloud Save
+
+Firebase Authentication ile isteğe bağlı Google hesabı üzerinden giriş yapılabilsin.
+
+Firestore üzerinde kullanıcıya özel kayıt alanı oluştur.
+
+Her kullanıcı yalnızca kendi kayıtlarını okuyup değiştirebilmelidir.
+
+Firestore Security Rules eksiksiz oluşturulmalıdır.
+
+Cloud save çakışmalarında:
+
+- Yerel sürüm
+- Bulut sürümü
+- Son kayıt zamanı
+- Oyun süresi
+- Kayıt revision değeri
+
+karşılaştırılmalıdır.
+
+Kayıtlar sessizce birbirinin üzerine yazılmamalıdır.
+
+Cloud bağlantısı başarısız olursa yerel kayıt sistemi çalışmaya devam etmelidir.
+
+### Ek kayıt özellikleri
+
+- JSON olarak dışa aktarma
+- JSON içe aktarma
+- Kayıt doğrulama
+- Manuel yedekleme
+- Yedekten dönme
+- Oyunu sıfırlama
+- Birden fazla kayıt yuvası
+- Çoklu tarayıcı sekmesi kontrolü
+
+Oyunu sıfırlamadan veya mevcut kaydı değiştirmeden önce kullanıcıdan açık onay al.
+
+Kayıt dosyalarındaki checksum değerlerini veri bozulması kontrolü için kullan; bunları güvenli bir hile önleme mekanizması olarak sunma.
+
+---
+
+## 21. İSTATİSTİK VE KOLEKSİYON SİSTEMİ
+
+Ayrıntılı oyuncu istatistikleri oluştur.
+
+- Toplam oyun süresi
+- Aktif oyun süresi
+- Pasif oyun süresi
+- Toplam kazanılan altın
+- Toplam harcanan altın
+- Toplam Essence
+- Tamamlanan karşılaşmalar
+- Boss galibiyetleri
+- Toplam zıplama
+- Ascension sayısı
+- Transcendence sayısı
+- Açılan başarımlar
+- Tamamlanan görevler
+- En yüksek gelir
+- Keşfedilen dünyalar
+- Toplanan ekipmanlar
+- Yoldaş koleksiyonu
+
+### Bestiary
+
+Karşılaşılan yaratıkların koleksiyon kitabı oluşturulsun.
+
+Her yaratığın:
+
+- Görseli
+- Açıklaması
+- Bulunduğu dünya
+- Karşılaşma sayısı
+- Ustalık seviyesi
+- Kaynakları
+
+gösterilsin.
+
+Belirli ustalık aşamalarında kalıcı bonuslar açılabilsin.
+
+---
+
+## 22. ÖĞRETİCİ VE İLERLEME TASARIMI
+
+Yeni oyuncular için etkileşimli bir öğretici hazırla.
+
+Öğretici:
+
+1. Temel hareketleri öğret.
+2. Zıplamayı göster.
+3. Kaynak toplamayı öğret.
+4. İlk ekipman satın alımını yaptır.
+5. Geliştirme sistemini tanıt.
+6. Görev sistemini aç.
+7. Offline ilerlemeyi açıkla.
+8. Ascension sistemine uygun aşamada giriş yap.
+
+Bütün sistemleri ilk saniyede oyuncunun önüne koyma.
+
+Kademeli içerik açılmasını kullan.
+
+### Hedef ilerleme takvimi
+
+- İlk 5 dakika: Temel mekanikler ve ilk ekipmanlar.
+- İlk 15 dakika: Geliştirmeler ve ilk görevler.
+- İlk 30–90 dakika: İlk Ascension fırsatı.
+- İlk birkaç oturum: Yeni dünyalar ve yetenek ağacı.
+- İleri aşamalar: Crafting, yoldaşlar, üs ve boss'lar.
+- Endgame: Transcendence ve Eternal Rebirth.
+
+Bunlar zorunlu bekleme süreleri değil, ekonomi dengeleme hedefleridir.
+
+Oyuncunun istediği zaman mola verebilmesini sağla. Günlük giriş yapılmadığında ceza, seri kaybı veya kazanılmış içerik kaybı uygulama.
+
+---
+
+## 23. ÇOKLU DİL SİSTEMİ
+
+İlk sürümde eksiksiz Türkçe ve İngilizce dil desteği oluştur.
+
+Gelecekte aşağıdaki dillerin eklenebilmesine uygun mimari kur:
+
+- Almanca
+- Fransızca
+- İspanyolca
+- Portekizce
+- Hırvatça
+- Japonca
+- Korece
+- Çince
+
+Bütün metinleri translation dosyalarında tut.
+
+Kaynak kodu içinde doğrudan sabit UI metinleri kullanma.
+
+Görev, ekipman, yetenek, NPC, düşman ve dünya açıklamaları da çeviri sistemine dahil olmalıdır.
+
+Tarih, büyük sayı ve sayı ayırıcıları yerel dile göre biçimlendirilmelidir.
+
+---
+
+## 24. PWA VE MOBİL UYUMLULUK
+
+Oyun telefona kurulabilir bir Progressive Web App olarak hazırlanmalıdır.
+
+- Web app manifest
+- Service worker
+- Offline cache
+- App icon
+- Splash screen
+- Standalone mode
+- Fullscreen mode
+- Portrait desteği
+- Landscape desteği
+- Android tarayıcı uyumluluğu
+- iOS Safari uyumluluğu
+- Touch event yönetimi
+- Uygulama güncelleme bildirimi
+
+Service worker, ilk başarılı yüklemeden sonra temel oyun dosyalarını çevrimdışı kullanım için önbelleğe almalıdır.
+
+Kullanıcının kayıtları uygulama güncellemesi sırasında silinmemelidir.
+
+İleride Capacitor veya başka uygun bir mobil paketleme çözümüyle Android ve iOS sürümlerine dönüştürülebilecek yapı oluştur.
+
+Bu aşamada uygulama mağazası hesapları veya ücretli servisler zorunlu olmasın.
+
+---
+
+## 25. PERFORMANS OPTİMİZASYONU
+
+Oyun düşük ve orta seviye mobil cihazlarda da çalışmalıdır.
+
+Hedef:
+
+- Destekleyen cihazlarda 60 FPS
+- Düşük donanımlarda 30 FPS performans modu
+- Düşük bellek tüketimi
+- Hızlı açılış
+- Dengeli pil kullanımı
+
+Aşağıdaki teknikleri uygula:
+
+- Sprite atlas
+- Texture compression
+- Object pooling
+- Lazy loading
+- Asset caching
+- Code splitting
+- Fixed timestep simulation
+- requestAnimationFrame
+- Batch rendering
+- Viewport culling
+- Particle limit
+- Debounced state updates
+- Event-driven progression
+- Background tab optimization
+
+Oyun ekonomisinin güncellenmesi FPS değerine bağlı olmamalıdır.
+
+Düşük FPS alan oyuncu daha az gelir kazanmamalıdır.
+
+Sekme gizlendiğinde ağır render işlemlerini durdur ve uygun pasif gelir hesaplamasına geç.
+
+Tekrar görünür olduğunda çevrimdışı hesaplama ile aktif simülasyonun aynı zamanı iki kez işleme almasını engelle.
+
+---
+
+## 26. DOSYA VE KLASÖR MİMARİSİ
+
+Aşağıdaki yapıya benzer temiz ve genişletilebilir bir proje mimarisi oluştur:
+
+- src/
+  - game/
+    - engine/
+    - scenes/
+    - entities/
+    - physics/
+    - systems/
+    - combat/
+    - economy/
+    - progression/
+    - spawning/
+    - animation/
+    - minigames/
+    - world/
+    - effects/
+  - components/
+  - screens/
+  - hooks/
+  - store/
+  - services/
+  - save/
+  - cloud/
+  - audio/
+  - assets/
+  - data/
+    - worlds/
+    - enemies/
+    - bosses/
+    - equipment/
+    - upgrades/
+    - skills/
+    - achievements/
+    - quests/
+    - companions/
+    - crafting/
+    - dialogue/
+  - i18n/
+  - types/
+  - utils/
+  - config/
+  - tests/
+- public/
+- docs/
+- scripts/
+
+Her içerik türü için ayrı ve doğrulanabilir veri şemaları oluştur.
+
+Bütün içerikleri merkezi Game Registry üzerinden yönet.
+
+Yeni bir dünya veya ekipman eklemek için oyun motorunun temel kodunun değiştirilmesi gerekmemelidir.
+
+---
+
+## 27. GAME EVENT BUS SİSTEMİ
+
+Oyun sistemlerinin birbirine doğrudan bağımlı olmasını engellemek için merkezi, tip güvenli bir event bus oluştur.
+
+Örnek event'ler:
+
+- ENEMY_DEFEATED
+- GOLD_COLLECTED
+- ESSENCE_COLLECTED
+- EQUIPMENT_PURCHASED
+- UPGRADE_UNLOCKED
+- WORLD_UNLOCKED
+- BOSS_DEFEATED
+- QUEST_COMPLETED
+- ACHIEVEMENT_UNLOCKED
+- ASCENSION_COMPLETED
+- PLAYER_JUMPED
+- CRAFTING_COMPLETED
+- OFFLINE_REWARD_CLAIMED
+- SAVE_COMPLETED
+
+Görevler, başarımlar, sesler, efektler ve istatistikler bu event'ler üzerinden tetiklenmelidir.
+
+Ödül işleme sırasında duplicate event oluşmasını engelle.
+
+---
+
+## 28. GELİŞTİRİCİ VE YÖNETİM ARAÇLARI
+
+Yalnızca development modunda erişilebilen bir Game Debug Panel oluştur.
+
+Panel özellikleri:
+
+- Altın ekleme
+- Essence ekleme
+- Ekipman seviyesi değiştirme
+- Dünya açma
+- Düşman oluşturma
+- Boss karşılaşması başlatma
+- Görev tamamlama
+- Prestige simülasyonu
+- Çevrimdışı süre simülasyonu
+- Oyun hızını değiştirme
+- FPS gösterimi
+- Bellek ve nesne sayısı
+- Event log
+- Kayıt görüntüleme
+- Ekonomi simülasyonu
+- Hata kayıtları
+
+Normal production build içinde debug panelini ve hile fonksiyonlarını devre dışı bırak.
+
+### Content Validation
+
+Aşağıdaki hataları otomatik olarak tespit eden doğrulama aracı oluştur:
+
+- Tekrarlanan ID
+- Eksik çeviri
+- Eksik sprite
+- Geçersiz ödül
+- Ulaşılamayan yetenek
+- Döngüsel görev bağımlılığı
+- Geçersiz dünya referansı
+- Hatalı fiyat formülü
+- Eksik animasyon
+- Geçersiz crafting tarifi
+
+---
+
+## 29. TEST VE KALİTE KONTROL
+
+Vitest ve uygun bir E2E test altyapısı kullan.
+
+Testleri gerçekten çalıştır. Test gerçekleştirilmediyse başarılı olarak işaretleme.
+
+### Unit test
+
+- Altın hesaplaması
+- BigNumber işlemleri
+- Ekipman fiyatı
+- MAX satın alma
+- Hasar formülleri
+- Offline kazanç
+- Ascension
+- Transcendence
+- Kalıcı bonuslar
+- Görev ilerlemesi
+- Başarım ödülleri
+- Kayıt migration
+- Crafting
+- Skill tree ön koşulları
+
+### Integration test
+
+- Satın alma ve kayıt
+- Görev ve başarım event'leri
+- Dünya açılma koşulları
+- Prestige reset işlemi
+- Firebase kayıt senkronizasyonu
+- Yerel kayıt geri yükleme
+- Birden fazla sekme kullanımı
+- Çevrimdışı moddan aktif moda geçiş
+
+### E2E test
+
+Yeni bir kullanıcı gibi oyunu aç.
+
+Öğreticiyi tamamla, kaynak topla, ekipman satın al, geliştirme aç, oyunu kapatıp yeniden aç ve kayıtların korunduğunu doğrula.
+
+İleri seviye test kaydı ile bütün prestige katmanlarını, dünyaları, boss'ları ve mini oyunları test et.
+
+Farklı ekran boyutlarında taşma, çalışmayan buton ve etkileşim hatalarını kontrol et.
+
+### Özel hata senaryoları
+
+- Çok büyük para değerleri
+- Bozuk kayıt dosyası
+- Eski sürüm kayıt dosyası
+- İnternet bağlantısının kesilmesi
+- Firebase bağlantı hatası
+- Düşük FPS
+- Tarayıcının aniden kapanması
+- Hızlı ve tekrarlanan buton etkileşimleri
+- Sistem saatinin değişmesi
+- Çakışan cloud kayıtları
+
+---
+
+## 30. GELİŞTİRME AŞAMALARI
+
+Projeyi aşağıdaki sırayla geliştir. Her aşamada gerçek proje dosyalarını oluştur veya güncelle.
+
+### PHASE 1 — Core Engine
+
+- Proje altyapısı
+- 2D oyun motoru
+- Kamera
+- Karakter
+- Fizik
+- Temel dünya
+- Animasyon
+- Kontroller
+
+### PHASE 2 — Core Gameplay
+
+- Düşman sistemi
+- Fantastik mücadele
+- Kaynak toplama
+- Spawn sistemi
+- Aktif ve pasif oynanış
+
+### PHASE 3 — Economy
+
+- Büyük sayı sistemi
+- Para birimleri
+- Ekipmanlar
+- Satın alma
+- Geliştirmeler
+- Ekonomi simülatörü
+
+### PHASE 4 — Progression
+
+- Ascension
+- Skill tree
+- Transcendence
+- Eternal Rebirth
+- Kalıcı bonuslar
+
+### PHASE 5 — Content
+
+- 12 dünya
+- 60 düşman
+- 12 boss
+- Özgün görseller
+- Dünya görevleri
+- Hikâye
+
+### PHASE 6 — Advanced Gameplay
+
+- Yoldaşlar
+- Crafting
+- Köy ve üs
+- NPC'ler
+- Mini oyunlar
+- Koleksiyonlar
+
+### PHASE 7 — Persistence
+
+- Yerel kayıt
+- Offline progression
+- Cloud save
+- Kayıt migration
+- Yedekleme
+
+### PHASE 8 — UI/UX
+
+- Bütün oyun ekranları
+- Responsive tasarım
+- Animasyonlar
+- Öğretici
+- Erişilebilirlik
+- Türkçe ve İngilizce
+
+### PHASE 9 — Audio and Polish
+
+- Ses efektleri
+- Müzik
+- Partiküller
+- Geçişler
+- Dünya atmosferi
+- Görsel kalite iyileştirmeleri
+
+### PHASE 10 — Testing
+
+- Unit test
+- Integration test
+- E2E test
+- Ekonomi dengesi
+- Hata düzeltmeleri
+- Mobil test
+
+### PHASE 11 — Production
+
+- PWA
+- Güvenlik kontrolleri
+- Production build
+- Performans optimizasyonu
+- Dokümantasyon
+- Yayınlama hazırlığı
+
+Her aşamada tamamlanan modülleri PROJECT_STATUS.md dosyasına kaydet.
+
+Her aşama sonunda çalışan uygulamayı koru.
+
+---
+
+## 31. PROJE HAFIZASI VE DOKÜMANTASYON
+
+Projenin geliştirme sürecinde aşağıdaki dosyaları oluştur ve sürekli güncelle:
+
+- GAME_DESIGN_DOCUMENT.md
+- ARCHITECTURE.md
+- PROJECT_STATUS.md
+- DEVELOPMENT_ROADMAP.md
+- ECONOMY_BALANCE.md
+- FEATURE_CHECKLIST.md
+- CONTENT_REGISTRY.md
+- TEST_REPORT.md
+- CHANGELOG.md
+- KNOWN_ISSUES.md
+- README.md
+- ASSET_LICENSES.md
+
+PROJECT_STATUS.md dosyası aşağıdakileri içermelidir:
+
+- Tamamlanan aşamalar
+- Devam eden modüller
+- Eksik özellikler
+- Hata listesi
+- Gerçek test sonuçları
+- Son yapılan değişiklikler
+- Bir sonraki görev
+- Kullanıcı tarafından tamamlanması gereken harici yapılandırmalar
+
+Bağlam sınırına ulaşıldığında bu dosyalar yeni geliştirme oturumunun hafızası olacaktır.
+
+Projeyi yeniden başlatma veya sıfırdan oluşturma. Mevcut kodu incele ve kaldığın yerden devam et.
+
+---
+
+## 32. GÜVENLİK VE YAYINLAMA STANDARTLARI
+
+- API anahtarlarını frontend koduna koyma.
+- Firebase Security Rules oluştur.
+- Kullanıcı kayıtlarını birbirinden izole et.
+- İçe aktarılan kayıt dosyalarını şema doğrulamasından geçir.
+- Dosya boyutu sınırları kullan.
+- Gereksiz kişisel veri toplama.
+- Üçüncü taraf bağımlılıklarını kontrol et.
+- Açık kaynak varlıkların lisanslarını belgeleyerek kullan.
+- Ücretli servisleri otomatik olarak etkinleştirme.
+- Gerçek ödeme sistemi kurma.
+- Zorunlu reklam, manipülatif geri sayım veya oyuncuyu cezalandıran giriş mekanikleri ekleme.
+
+Oyun tamamen ücretsiz ve reklamsız çalışabilen bir temel sürüme sahip olmalıdır.
+
+Gelecekte isteğe bağlı ticari özellikler eklenebilecek modüler yapı korunabilir.
+
+---
+
+## 33. TAMAMLANMA KRİTERLERİ
+
+Aşağıdaki kriterler karşılanmadan projeyi tamamlanmış olarak işaretleme:
+
+- Karakter gerçekten hareket ediyor.
+- Oyun fiziği ve çarpışmalar çalışıyor.
+- Düşmanlar ve boss'lar özgün davranışlara sahip.
+- Kaynak toplama çalışıyor.
+- Ekonomi büyük sayıları destekliyor.
+- 30'dan fazla ekipman türü mevcut.
+- 120'den fazla işlevsel geliştirme mevcut.
+- 100'den fazla skill tree düğümü mevcut.
+- 12 dünya oynanabilir.
+- En az 60 farklı düşman mevcut.
+- 12 boss karşılaşması çalışıyor.
+- 100 görev ve 150 başarım mevcut.
+- 20 yoldaş çalışıyor.
+- 50 crafting tarifi çalışıyor.
+- 6 mini oyun oynanabilir.
+- 3 prestige katmanı çalışıyor.
+- Üs ve NPC sistemi çalışıyor.
+- Offline kazanç doğru hesaplanıyor.
+- Yerel kayıt sistemi güvenilir çalışıyor.
+- Cloud save kodu ve güvenlik kuralları hazır.
+- Firebase yapılandırılmışsa gerçek senkronizasyon test edilmiş.
+- Türkçe ve İngilizce dilleri eksiksiz.
+- Ses ve müzik sistemi çalışıyor.
+- PWA kurulabilir durumda.
+- Mobil ve masaüstü arayüzleri çalışıyor.
+- Çalışmayan buton bulunmuyor.
+- Nihai sürümde placeholder içerik bulunmuyor.
+- Kritik runtime hatası bulunmuyor.
+- TypeScript kontrolleri başarılı.
+- Testler çalıştırılmış ve sonuçlar belgelenmiş.
+- Production build başarılı.
+- Proje kaynak kodları eksiksiz.
+- Dokümantasyon güncel.
+
+---
+
+## 34. NİHAİ TALİMAT
+
+Şimdi tüm gereksinimleri analiz et, proje mimarisini oluştur ve gerçek kodlamaya başla.
+
+Bana sadece ne yapacağını anlatma. Doğrudan uygulamayı oluştur.
+
+Önce oynanabilir çekirdek sistemi geliştir, ardından mevcut oyunu koruyarak bütün modülleri sırayla ekle.
+
+Her önemli değişiklikten sonra mevcut preview ortamını kullanarak uygulamanın çalıştığını kontrol et.
+
+Bir özellik mevcut ortamda gerçekten gerçekleştirilemiyorsa bunu gizleme; nedenini belgele, güvenli bir alternatif uygula ve kalan özelliklerle devam et.
+
+İçerik sayılarını doldurmak için birbirinin aynısı, anlamsız veya çalışmayan öğeler üretme. Her oyun içeriğini tanımlı mekaniklere bağla.
+
+Oturum sınırına ulaşırsan PROJECT_STATUS.md dosyasına bir sonraki kesin görevi kaydet.
+
+Nihai hedefimiz basit bir idle oyun demosu değil; özgün bir markaya, geniş içerik kütüphanesine, güçlü bir incremental ekonomiye, kaliteli grafiklere, sürdürülebilir kaynak koduna ve yayınlanmaya hazır teknik altyapıya sahip bağımsız bir oyun oluşturmaktır.
+
+**START DEVELOPMENT NOW.**
