@@ -9,6 +9,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Verify original game sources and assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=app/src/main/java/com/example
+          missing=()
+          for name in GameEngine.kt PixelSpriteAtlas.kt BattleStageCanvas.kt BigNum.kt EconomyCalculator.kt GameViewModel.kt ContentValidator.kt MiniGamesScreen.kt SaveDatabase.kt SaveCodec.kt CloudSaveRepository.kt GoogleAuthManager.kt GameStrings.kt RetroAudioEngine.kt; do
+            if ! find app/src/main -type f -name "$name" -print -quit | grep -q .; then
+              missing+=("$name")
+            fi
+          done
+          for symbol in EternalRiftGameShell TitleSplashScreen; do
+            if ! grep -R -q --include='*.kt' -E "fun[[:space:]]+$symbol[[:space:]]*[(]" app/src/main; then
+              missing+=("$symbol declaration")
+            fi
+          done
+          for name in cinzel space_grotesk jetbrains_mono; do
+            if ! find app/src/main/res -type f -path '*/font*/*' -name "$name.*" -print -quit | grep -q .; then
+              missing+=("res/font/$name")
+            fi
+          done
+          if ! grep -q 'EternalRiftRoot' "$src/MainActivity.kt"; then
+            missing+=("Original MainActivity / EternalRiftRoot")
+          fi
+          if (( ${#missing[@]} > 0 )); then
+            {
+              echo '### Original source export incomplete'
+              printf -- '- %s\n' "${missing[@]}"
+              echo 'Restore the original AI Studio source export; do not replace the game with a demo.'
+            } | tee source-check.log >> "$GITHUB_STEP_SUMMARY"
+            cat source-check.log
+            exit 1
+          fi
+          echo 'Original source presence checks passed.' | tee source-check.log
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -26,7 +60,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          bash gradlew assembleDebug --no-daemon --no-configuration-cache --console=plain 2>&1 | tee build.log
+          bash gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon --no-configuration-cache --console=plain 2>&1 | tee build.log
       - name: Show failure details
         if: failure()
         run: |
@@ -38,8 +72,21 @@ jobs:
         if: always()
         with:
           name: Build-log
-          path: build.log
+          path: |
+            build.log
+            source-check.log
+            app/build/reports/tests/testDebugUnitTest/
           if-no-files-found: ignore
+      - name: Verify APK signature and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          for apk in app/build/outputs/apk/debug/*.apk; do
+            "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$apk"
+            "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" | tee apk-info.txt
+            grep -q "package: name='com.aistudio.eternalrift.kxmpzq'" apk-info.txt
+            sha256sum "$apk"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: Eternal-Rift-APK
